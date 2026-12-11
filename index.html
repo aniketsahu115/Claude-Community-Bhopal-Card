@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I’m attending · Claude Community</title>
+  <meta name="description" content="Make your Claude Community attendee card and share it before the event.">
+  <meta name="theme-color" content="#D97757">
+  <link rel="preload" href="assets/fonts/AnthropicSerifDisplay-Light-Static.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/AnthropicSansDisplay-Semibold-Static.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="eyebrow">Claude Community</div>
+    <h1>Make your attendee card</h1>
+    <p class="lede">Add your photo and name, then share the card before the event. Your photo stays on your device and is never uploaded.</p>
+  </header>
+
+  <main class="layout">
+    <section class="preview" aria-label="Card preview">
+      <div class="sizes" role="tablist" id="sizes"></div>
+      <div class="stage" id="stage">
+        <canvas id="card" aria-label="Your attendee card"></canvas>
+        <div class="loading" id="loading">Loading brand assets…</div>
+      </div>
+      <p class="hint" id="dragHint" hidden>Drag the card to move your photo inside the frame.</p>
+      <div class="actions">
+        <button class="btn primary" id="download">Download PNG</button>
+        <button class="btn" id="downloadAll">Download all 4 sizes</button>
+        <button class="btn" id="share">Share</button>
+        <button class="btn ghost" id="copyCaption">Copy caption</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+
+    <form class="form" id="form" autocomplete="on" onsubmit="return false">
+      <fieldset>
+        <legend>You</legend>
+        <label class="photo-drop" id="photoDrop">
+          <input type="file" id="photo" accept="image/*">
+          <span class="photo-drop-text"><strong>Add your photo</strong><br>Tap to choose, or drop an image here. A portrait shot works best.</span>
+        </label>
+        <div class="row photo-tools" id="photoTools" hidden>
+          <label class="grow">Zoom
+            <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+          </label>
+          <label class="check"><input type="checkbox" id="mono" checked> Black &amp; white</label>
+          <button type="button" class="link" id="removePhoto">Remove</button>
+        </div>
+        <label>Name <input type="text" id="name" name="name" placeholder="Your Name" maxlength="60" autocomplete="name"></label>
+        <label>Handle <input type="text" id="handle" placeholder="@yourhandle" maxlength="40"></label>
+        <label>Role or company <span class="opt">optional</span>
+          <input type="text" id="role" placeholder="Founder, Acme" maxlength="60"></label>
+      </fieldset>
+
+      <fieldset id="eventFields">
+        <legend>Event</legend>
+        <p class="locked-note" id="lockedNote" hidden>Your host has already filled in the event details. <button type="button" class="link" id="unlock">Edit anyway</button></p>
+        <div class="types" id="types" role="radiogroup" aria-label="Event type"></div>
+        <label>City <input type="text" id="city" placeholder="Bengaluru" maxlength="40"></label>
+        <label>Event title <span class="opt">optional</span>
+          <input type="text" id="title" placeholder="Claude for Founders" maxlength="60"></label>
+        <label id="subtitleRow">Subtitle <span class="opt">optional, e.g. a model name for Build Day</span>
+          <input type="text" id="subtitle" placeholder="Fable 5.1" maxlength="30"></label>
+        <div class="row">
+          <label class="grow">Date <input type="text" id="date" placeholder="Sat, Jan 17 · 10 AM" maxlength="40"></label>
+          <label class="grow">Venue <input type="text" id="venue" placeholder="Venue name" maxlength="60"></label>
+        </div>
+        <label>Co-host partner <span class="opt">optional, shown as “Claude Community x Partner”</span>
+          <input type="text" id="partner" placeholder="" maxlength="30"></label>
+        <label>Luma link <span class="opt">optional</span>
+          <input type="url" id="luma" placeholder="https://luma.com/..." maxlength="120"></label>
+      </fieldset>
+
+      <details class="host">
+        <summary>For hosts: create a prefilled link</summary>
+        <p>Fill in the event fields above, then copy this link and put it in your Luma event description or confirmation email. Attendees who open it only need to add their photo and name.</p>
+        <div class="row">
+          <input type="text" id="hostLink" readonly>
+          <button type="button" class="btn" id="copyLink">Copy</button>
+        </div>
+      </details>
+    </form>
+  </main>
+
+  <footer class="foot">Claude Community · Made by ambassadors, for attendees.</footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
