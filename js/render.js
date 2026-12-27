@@ -1,5 +1,6 @@
 import { BRAND, eventLabel } from './events.js';
 import { sparkCanvas } from "./spark.js";
+import { formatHandle } from './platforms.js';
 
 const SERIF = '"CC Serif"';
 const SANS = '"CC Sans"';
@@ -196,11 +197,17 @@ function drawBadge(ctx, d, icon, scale) {
   let y = PHOTO.y + nm.size * 0.86;
   for (const l of nm.lines) { text(ctx, l, nx, y, { family: SERIF, size: nm.size }); y += nm.size * 1.06; }
   y += 6;
-  if (d.handle) {
-    const h = d.handle.startsWith('@') || d.handle.includes('.') ? d.handle : '@' + d.handle;
-    const s = fitSize(ctx, h, SANS, 17, 11, nw);
-    text(ctx, h, nx, y, { size: s });
-    y += 26;
+  const { platform, handle } = formatHandle(d.platform, d.handle);
+  if (handle) {
+    // "LinkedIn · name" on one line, or on two when that would get too small.
+    const one = platform ? `${platform} · ${handle}` : handle;
+    setFont(ctx, SANS, 14);
+    const split = platform && measure(ctx, one, 14) > nw;
+    for (const l of split ? [platform, handle] : [one]) {
+      const s = fitSize(ctx, l, SANS, 17, 9, nw);
+      text(ctx, l, nx, y, { size: s });
+      y += split && l === platform ? 21 : 26;
+    }
   }
   if (d.role) {
     const r = fitWrap(ctx, d.role.toUpperCase(), SANS, 12, 10, nw, 3, 0.12);

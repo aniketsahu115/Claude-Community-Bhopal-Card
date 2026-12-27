@@ -2,13 +2,14 @@ import { EVENT_TYPES, typeByKey, eventLabel } from './events.js';
 import { LAYOUTS, LAYOUT_ORDER } from './layouts.js';
 import { drawCard, dragToPan } from './render.js';
 import { loadIcons } from './icons.js';
+import { PLATFORMS } from './platforms.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('card');
 const ctx = canvas.getContext('2d');
 
 const EVENT_FIELDS = ['city', 'title', 'subtitle', 'date', 'venue', 'partner', 'luma'];
-const PERSON_FIELDS = ['name', 'handle', 'role'];
+const PERSON_FIELDS = ['name', 'platform', 'handle', 'role'];
 const STORE_KEY = 'cc-attendee-card:person';
 
 // host.html sets data-mode="host"; index.html is the attendee card.
@@ -18,7 +19,7 @@ const state = {
   hosting: HOSTING,
   size: 'landscape',
   type: EVENT_TYPES[0],
-  name: '', handle: '', role: '',
+  name: '', platform: '', handle: '', role: '',
   city: '', title: '', subtitle: '', date: '', venue: '', partner: '', luma: '',
   photo: null, photoId: 0, zoom: 1, panX: 0, panY: 0, mono: true,
 };
@@ -107,6 +108,7 @@ function syncTypes() {
 // ---------- form fields ----------
 
 function bindFields() {
+  for (const p of PLATFORMS) $('platform').add(new Option(p.name, p.key));
   for (const f of [...EVENT_FIELDS, ...PERSON_FIELDS]) {
     const el = $(f);
     el.value = state[f];
@@ -120,7 +122,7 @@ function bindFields() {
 
 function savePerson() {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ name: state.name, handle: state.handle, role: state.role }));
+    localStorage.setItem(STORE_KEY, JSON.stringify(Object.fromEntries(PERSON_FIELDS.map((f) => [f, state[f]]))));
   } catch { /* private mode */ }
 }
 function loadPerson() {

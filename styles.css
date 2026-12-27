@@ -91,14 +91,15 @@ fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding:
 legend { padding: 0 6px; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; color: var(--terracotta); }
 label { display: block; margin-bottom: 14px; font-size: 13px; }
 .opt { color: var(--muted); font-size: 12px; margin-left: 4px; }
-input[type="text"], input[type="url"], input[type="password"] {
+input[type="text"], input[type="url"], input[type="password"], select {
   display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
   font: 16px var(--sans); color: var(--ink); background: var(--cream);
   border: 1px solid var(--line); border-radius: 10px;
 }
-input:focus-visible, button:focus-visible, .photo-drop:focus-within { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, button:focus-visible, .photo-drop:focus-within { outline: 2px solid var(--terracotta); outline-offset: 2px; }
 input:disabled { opacity: .7; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.row .platform { flex: 0 1 140px; }
 .row .grow { flex: 1 1 160px; }
 .check { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
 input[type="range"] { width: 100%; accent-color: var(--terracotta); margin-top: 8px; }

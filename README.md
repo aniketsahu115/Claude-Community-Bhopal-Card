@@ -57,6 +57,7 @@ security. Do not put private information on this page.
 - `js/render.js`: draws the card on a canvas
 - `js/layouts.js`: position and size values for each format
 - `js/events.js`: event types and brand colours
+- `js/platforms.js`: social platforms for the handle, and how it is printed
 - `js/icons.js`: extracts the icons from the plates
 - `js/app.js`: form, photo drag and zoom, downloads, sharing, links
 
