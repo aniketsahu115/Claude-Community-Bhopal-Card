@@ -211,11 +211,12 @@ function drawBadge(ctx, d, icon, scale) {
     }
   }
 
-  // ATTENDEE band
+  // ATTENDEE / HOST band
+  const band = d.hosting ? 'HOST' : 'ATTENDEE';
   ctx.fillStyle = BRAND.ink;
   ctx.fillRect(0, 440, BADGE_W, 116);
-  const as = fitSize(ctx, 'ATTENDEE', SANS, 84, 40, 440, 0.06);
-  text(ctx, 'ATTENDEE', 250, 498 + as * 0.36, { size: as, tracking: 0.06, align: 'center', color: BRAND.cream });
+  const as = fitSize(ctx, band, SANS, 84, 40, 440, 0.06);
+  text(ctx, band, 250, 498 + as * 0.36, { size: as, tracking: 0.06, align: 'center', color: BRAND.cream });
 
   // Footer: icon tile, event label, subtitle/date
   roundRect(ctx, 28, 580, 96, 96, 14);
@@ -305,8 +306,8 @@ export function drawCard(ctx, L, d, icons) {
   lockup(ctx, head, L.pad, L.label.y, { size: L.label.size, color: BRAND.cream, maxW: L.W / 2 - L.pad + 60 });
 
   // Headline
-  const lines = ['I’m', 'attending'];
-  const hsz = Math.min(L.headline.size, fitSize(ctx, 'attending', SERIF, L.headline.size, 40, L.headline.maxW));
+  const lines = ['I’m', d.hosting ? 'hosting' : 'attending'];
+  const hsz = Math.min(L.headline.size, fitSize(ctx, lines[1], SERIF, L.headline.size, 40, L.headline.maxW));
   lines.forEach((l, i) => text(ctx, l, L.pad - hsz * 0.04, L.headline.y[i], { family: SERIF, size: hsz }));
 
   drawInfo(ctx, L, d);

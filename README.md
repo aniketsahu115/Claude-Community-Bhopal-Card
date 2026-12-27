@@ -43,7 +43,17 @@ Example:
 /?type=build-day&city=Bengaluru&title=Claude%20Build%20Day&sub=Fable%205.1&date=Sat%2C%20Jan%2017&luma=https%3A%2F%2Fluma.com%2Fxxxx
 ```
 
+## Host card
+`host.html` makes an "I'm hosting" card with a HOST badge. It asks for a host
+code first, and stays open until the browser tab is closed. Only the SHA-256
+hash of the code is in `js/host.js`. To change the code, replace `CODE_HASH`
+with the output of `printf %s 'new-code' | shasum -a 256`.
+
+The check runs in the browser, so it keeps visitors out but is not real
+security. Do not put private information on this page.
+
 ## Files
+- `host.html`, `js/host.js`: the host page and its code check
 - `js/render.js`: draws the card on a canvas
 - `js/layouts.js`: position and size values for each format
 - `js/events.js`: event types and brand colours

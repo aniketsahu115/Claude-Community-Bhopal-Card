@@ -11,7 +11,11 @@ const EVENT_FIELDS = ['city', 'title', 'subtitle', 'date', 'venue', 'partner', '
 const PERSON_FIELDS = ['name', 'handle', 'role'];
 const STORE_KEY = 'cc-attendee-card:person';
 
+// host.html sets data-mode="host"; index.html is the attendee card.
+const HOSTING = document.body.dataset.mode === 'host';
+
 const state = {
+  hosting: HOSTING,
   size: 'landscape',
   type: EVENT_TYPES[0],
   name: '', handle: '', role: '',
@@ -138,7 +142,7 @@ function readParams() {
     if (q.has(PARAM[f])) { state[f] = q.get(PARAM[f]).slice(0, 120); any = true; }
   }
   if (q.has('size') && LAYOUTS[q.get('size')]) state.size = q.get('size');
-  return any && q.get('lock') !== '0';
+  return any && !HOSTING && q.get('lock') !== '0';
 }
 
 function setLocked(locked) {
@@ -151,7 +155,8 @@ function updateHostLink() {
   const q = new URLSearchParams();
   q.set('type', state.type.key);
   for (const f of EVENT_FIELDS) if (state[f]) q.set(PARAM[f], state[f]);
-  $('hostLink').value = `${location.origin}${location.pathname}?${q.toString()}`;
+  // Always points at the attendee page, also when copied from host.html.
+  $('hostLink').value = `${new URL('./', location.href).href}?${q.toString()}`;
 }
 
 // ---------- photo ----------
@@ -221,7 +226,7 @@ function clampPan() {
 // ---------- export & share ----------
 
 const slug = (s) => (s || 'attendee').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').slice(0, 40) || 'attendee';
-const fileName = (size) => `claude-community-${state.type.key}-${slug(state.name)}-${size}.png`;
+const fileName = (size) => `claude-community-${HOSTING ? 'host-' : ''}${state.type.key}-${slug(state.name)}-${size}.png`;
 const toBlob = (c) => new Promise((res) => c.toBlob(res, 'image/png'));
 
 function downloadBlob(blob, name) {
@@ -240,7 +245,7 @@ function caption() {
   const when = state.date ? ` on ${state.date}` : '';
   const host = state.partner ? ` (Claude Community x ${state.partner})` : '';
   const link = state.luma ? `\n\nJoin me: ${state.luma}` : '';
-  return `I’m attending ${what}${host}${where}${when}!${link}\n\n#ClaudeCommunity #Claude`;
+  return `I’m ${HOSTING ? 'hosting' : 'attending'} ${what}${host}${where}${when}!${link}\n\n#ClaudeCommunity #Claude`;
 }
 
 async function copyText(t) {
